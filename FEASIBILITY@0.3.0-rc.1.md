@@ -29,4 +29,7 @@
   只用后代选择器，不受影响。
 - 验证：构建全绿；重启 Host 后发送含引用/引用块/附件的消息确认渲染与 React
   警告情况。
-- **待重启**：运行时验证需在 Host 重启后进行。
+- **运行期验证（已在本会话完成）**：重新启用后返回 `application: applied`，
+  Host 行 `include:dsh-enhanced-prompt` 为 `fiberPhase: active`；
+  `conversation.chat.node` 的 `user` / `steering` 以 `priority: -1` active，
+  内置同名渲染器 inactive，说明接管已生效。无需重启。

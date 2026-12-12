@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-enhanced-prompt",
-  "version": "3.1.2",
+  "version": "3.1.3",
   "private": true,
   "type": "module",
   "description": "Render the user prompt as Markdown with the same GFM pipeline the assistant replies use; keep reference chips and selected-text quote previews.",
@@ -13,7 +13,9 @@
     "./locale/*.json": "./locale/*.json"
   },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,
@@ -37,9 +39,10 @@
     "clean": "node scripts/build.mjs --clean"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=20.0.0",
+    "dsh": "^0.3.0-rc.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": "^0.2.2-rc.1"
+    "@deepseek-ai/dsh": "^0.3.0-rc.1"
   }
 }

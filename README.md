@@ -1,6 +1,6 @@
 # User Prompt Markdown（`@local/dsh-enhanced-prompt`）
 
-最后实质性修改于Harness版本：0.2.2-rc.3
+最后实质性修改于Harness版本：0.3.0-rc.1
 
 让 **DeepSeek Harness 的用户 prompt 气泡**走与模型回复完全相同的 Markdown 渲染管线。
 
@@ -79,7 +79,7 @@ chip 于是落在 `<li><p>` 内部，列表、有序编号、代码围栏、`tex
 
 ## 依赖与构建
 
-插件当前面向 DSH `0.2.2-rc.1` 及以后（本次审查与合并验证于 `0.2.2-rc.3`）：`package.json` 的 `peerDependencies["@deepseek-ai/dsh"]` 为 `^0.2.2-rc.1`，`dsh.client.inject` 同时声明 `@deepseek-ai/dsh-client-ui-conversation` 与 `@deepseek-ai/dsh-client-ui-primitives`。
+插件当前面向 DSH `0.3.0-rc.1`（`engines.dsh: ^0.3.0-rc.1`，`peerDependencies["@deepseek-ai/dsh"]` 同步为同一范围）：`dsh.client.inject` 同时声明 `@deepseek-ai/dsh-client-ui-conversation` 与 `@deepseek-ai/dsh-client-ui-primitives`。与 0.2.x 不兼容。
 
 Host 半**零导入**：`index.js` 只导出 `ENTRY_ID` 和一个空的 `apply()`，存在的意义是给 Loader 条目一个可挂载的模块。这是刻意的设计——Host 半一旦 import 了 profile 不提供的包，插件就会变成「已启用但未运行」（`fiberPhase: null`），而且 Node 会**永久缓存**这次导入失败，只能重启重试。
 

@@ -21,4 +21,4 @@
 ### 问题与解决办法
 
 - 无源码问题；`npm run verify` 全绿（manifest、解析、Host 契约与 lifecycle 测试）；验证前清理了系统自动重建的 `.DS_Store`。`plugin_manager.list_bundles` 显示本 bundle 为 `enabled: true` 且无 `error`。
-- **待重启**：当前 Host 进程尚未载入该插件，用户 prompt 的 Markdown 渲染需重启 DSH 后确认。
+- **运行期验证（2026-12-27 重启后）**：`plugin_manager.list_plugins` 中 `include:dsh-enhanced-prompt` 为 `enabled: true`、`fiberPhase: active`、无错误；`list_bundles` 中本 bundle 版本 `3.1.4`、`enabled: true`、`error: null`；用户重启后肉眼检查 UI 无错误、新建会话正常，未观察到 prompt 渲染异常。
